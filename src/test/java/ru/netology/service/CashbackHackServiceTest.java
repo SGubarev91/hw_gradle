@@ -1,31 +1,27 @@
 package ru.netology.service;
 
-import org.testng.annotations.Test;
-
-import static org.testng.Assert.*;
+import org.junit.Assert;
+import org.junit.Test;
 
 public class CashbackHackServiceTest {
-   @Test
-   void shouldCashbackIfAmountUnder1000() {
+    @Test
+    public void shouldCashbackIfAmountUnder1000() {
         CashbackHackService service = new CashbackHackService();
-        int amount = 700;
+        int amount = 900;
 
         int actual = service.remain(amount);
-        int expected = 300;
+        int expected = 100;
 
-        assertEquals(actual, expected);
-
+        Assert.assertEquals(expected, actual);
     }
-
     @Test
-    void shouldCashbackIfAmount1000() {
+    public void shouldCashbackIfAmount1000() {
         CashbackHackService service = new CashbackHackService();
         int amount = 1000;
 
         int actual = service.remain(amount);
         int expected = 0;
 
-        assertEquals(actual, expected);
-
+        Assert.assertEquals(expected, actual);
     }
 }
